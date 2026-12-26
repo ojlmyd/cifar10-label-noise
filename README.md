@@ -91,4 +91,4 @@ python scripts/verify_results.py --results runs/repro01/results
 - 原始 CIFAR-10、模型权重、本地环境和含姓名学号的报告均在 .gitignore 中排除。若只获取代码和轻量记录，可按第 3 节重新获取数据和训练权重。
 - 已完成正式训练前的 60 轮预算检查，见 [检查记录](results/capacity/ce_symmetric_0.40_seed0/history.csv)。第 50 至 60 轮的含噪标签准确率上升 3.43 个百分点，触发统一改为 80 轮。预算检查和试跑不参加正式统计，复现正式实验时无需重复。
 - 报告排版文件仅在本地保留。若另有 `报告.tex`，可在项目根目录运行 `tectonic 报告.tex`。编译优先使用本地 `.report-fonts/` 中的字体，缺少该目录时需安装 Times New Roman、Noto Serif CJK SC 和 Noto Sans CJK SC。运行实验和核验结果不需要 LaTeX。
-- 本项目为个人课程实验。Cursor 中的 Grok 辅助代码、批量训练、图表和文字整理，OpenAI Codex 辅助核验结果、补充分析、完善复现脚本与报告排版。
+- 本项目为个人课程实验。Cursor 中的 Grok 辅助代码、批量训练、图表和文字整理。

@@ -1,0 +1,9 @@
+{
+  "epoch": 47,
+  "val_acc": 0.8116,
+  "val_loss": 0.5869946714401245,
+  "method": "ce",
+  "noise_type": "asymmetric",
+  "noise_rate": 0.4,
+  "seed": 2
+}

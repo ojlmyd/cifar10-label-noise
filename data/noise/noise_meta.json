@@ -1,0 +1,68 @@
+{
+  "noise_seed": 2026,
+  "aligned_with": "train_idx.npy 的顺序",
+  "train_idx_sha1": "92e5abbbbea0addc112766301de4c64ba2a7e2db",
+  "n": 45000,
+  "sampling": "每个条件下无放回抽取 round(比例 × 样本数) 张后换标",
+  "conditions": [
+    {
+      "type": "symmetric",
+      "rate": 0.0,
+      "file": "symmetric_0.00.npy",
+      "created": false,
+      "n_flipped": 0,
+      "empirical_error_rate": 0.0,
+      "max_share_gap": 0.0
+    },
+    {
+      "type": "symmetric",
+      "rate": 0.2,
+      "file": "symmetric_0.20.npy",
+      "created": false,
+      "n_flipped": 9000,
+      "empirical_error_rate": 0.2,
+      "max_share_gap": 0.025905463474524243
+    },
+    {
+      "type": "symmetric",
+      "rate": 0.4,
+      "file": "symmetric_0.40.npy",
+      "created": false,
+      "n_flipped": 18000,
+      "empirical_error_rate": 0.4,
+      "max_share_gap": 0.01716399805919458
+    },
+    {
+      "type": "asymmetric",
+      "rate": 0.2,
+      "file": "asymmetric_0.20.npy",
+      "created": false,
+      "n_flipped": 4500,
+      "empirical_error_rate": 0.1,
+      "source_empirical_rates": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "max_share_gap": 0.0
+    },
+    {
+      "type": "asymmetric",
+      "rate": 0.4,
+      "file": "asymmetric_0.40.npy",
+      "created": false,
+      "n_flipped": 9000,
+      "empirical_error_rate": 0.2,
+      "source_empirical_rates": [
+        0.4,
+        0.4,
+        0.4,
+        0.4,
+        0.4
+      ],
+      "max_share_gap": 0.0
+    }
+  ]
+}

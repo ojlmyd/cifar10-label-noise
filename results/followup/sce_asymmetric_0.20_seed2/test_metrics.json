@@ -1,0 +1,30 @@
+{
+  "method": "sce",
+  "noise_type": "asymmetric",
+  "noise_rate": 0.2,
+  "seed": 2,
+  "epochs": 80,
+  "test_set_read": true,
+  "best": {
+    "epoch": 72,
+    "val_acc": 0.8654,
+    "val_loss": 1.3920767157688736,
+    "method": "sce",
+    "noise_type": "asymmetric",
+    "noise_rate": 0.2,
+    "seed": 2,
+    "accuracy": 0.8641,
+    "macro_f1": 0.8634025234374645
+  },
+  "last": {
+    "epoch": 80,
+    "val_acc": 0.8652,
+    "val_loss": 1.3830561526942997,
+    "method": "sce",
+    "noise_type": "asymmetric",
+    "noise_rate": 0.2,
+    "seed": 2,
+    "accuracy": 0.8648,
+    "macro_f1": 0.8637521119985483
+  }
+}

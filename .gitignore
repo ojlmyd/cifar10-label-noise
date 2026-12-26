@@ -1,0 +1,35 @@
+# 本地环境与缓存
+.venv/
+/.report-fonts/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+# 大文件与独立复现输出
+/data/cifar10/
+*.pt
+*.pth
+/runs/
+/results/smoke/
+*.zip
+# 报告署名与本地工作文档仅保留在本机
+/报告.pdf
+/报告.md
+/报告.tex
+/视频演讲稿.md
+*.mp4
+*.mkv
+*.mov
+*.webm
+.env
+.env.*
+/大纲.md
+/实验大纲.md
+/方向B_神经网络可靠性实验研究_大作业.md
+*.aux
+*.log
+*.xdv
+*.synctex.gz

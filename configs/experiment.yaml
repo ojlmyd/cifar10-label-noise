@@ -1,0 +1,102 @@
+# 冻结配置，对应《实验大纲》第 4–8 节。
+# 容量检查和正式训练使用 RTX 4090 和 CUDA。
+# 36 次正式训练开始后，不要改噪声、损失、种子和数据划分。
+# 允许的一次性全局调整只有两种，而且必须对四种方法同时生效：
+#   批大小 128、学习率 0.1  →  批大小 64、学习率 0.05（显存不足时）
+#   训练轮数 60  →  80（容量检查已触发，四种方法都用 80）
+
+experiment_name: cifar10_symmetric_noise_losses
+
+device:
+  # cpu：没有 NVIDIA 的电脑应使用的值。
+  # cuda：本机 RTX 4090。容量检查和 36 次正式训练都用这个值。
+  # 请求 cuda 但显卡不可用时，训练必须停止，不能悄悄改回 cpu。
+  requested: cuda
+
+dataset:
+  name: cifar10
+  data_root: data/cifar10
+  num_classes: 10
+  image_size: 32
+  class_names:
+    - airplane
+    - automobile
+    - bird
+    - cat
+    - deer
+    - dog
+    - frog
+    - horse
+    - ship
+    - truck
+  split_seed: 2026
+  train_size: 45000
+  val_size: 5000
+  official_test_size: 10000
+  normalize:
+    mean: [0.4914, 0.4822, 0.4465]
+    std: [0.2470, 0.2435, 0.2616]
+
+noise:
+  noise_seed: 2026
+  main_type: symmetric
+  # 实际错误率：以该概率改成其余 9 类中的均匀随机一类。
+  main_rates: [0.0, 0.2, 0.4]
+  max_rate_error: 0.005
+  # 第二问才使用，不计入 36 次主实验。键和值都是类别索引。
+  asymmetric_map:
+    9: 1   # truck -> automobile
+    2: 0   # bird -> airplane
+    4: 7   # deer -> horse
+    3: 5   # cat -> dog
+    5: 3   # dog -> cat
+  followup_type: asymmetric
+  followup_rates: [0.2, 0.4]
+
+losses:
+  methods: [ce, label_smoothing, gce, sce]
+  label_smoothing_epsilon: 0.1
+  gce_q: 0.7
+  sce_alpha: 0.1
+  sce_beta: 1.0
+  sce_rce_clip: 0.0001
+
+model:
+  name: small_cnn
+  channels: [64, 64, 128, 128, 256, 256]
+  fc_dim: 256
+  dropout: 0.0
+
+train:
+  optimizer: sgd
+  momentum: 0.9
+  lr: 0.1
+  weight_decay: 0.0001
+  batch_size: 128
+  epochs: 80
+  scheduler: cosine
+  seeds: [0, 1, 2]
+  augmentation:
+    random_crop: 32
+    random_crop_padding: 4
+    horizontal_flip: true
+
+checkpoint:
+  primary: best_val_accuracy
+  tie_break: [lower_val_loss, earlier_epoch]
+  secondary: last_epoch
+  test_metrics: [accuracy, macro_f1]
+
+capacity_check:
+  method: ce
+  noise_type: symmetric
+  noise_rate: 0.4
+  seed: 0
+  extend_epochs_to: 80
+  last_n_epochs: 10
+  extend_if_noisy_train_acc_rises_more_than: 0.02
+
+paths:
+  splits_dir: data/splits
+  noise_dir: data/noise
+  results_dir: results

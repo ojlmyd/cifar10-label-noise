@@ -1,0 +1,11 @@
+{
+  "split_seed": 2026,
+  "train_size": 45000,
+  "val_size": 5000,
+  "official_test_size": 10000,
+  "index_namespace": {
+    "train_idx": "CIFAR-10 官方训练集",
+    "val_idx": "CIFAR-10 官方训练集",
+    "official_test_idx": "CIFAR-10 官方测试集"
+  }
+}
